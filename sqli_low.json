@@ -1,0 +1,10 @@
+{
+  "check": "sqli_error_hint",
+  "security_level": "low",
+  "final_url": "http://127.0.0.1:42001/vulnerabilities/sqli/?id=1%27&Submit=Submit",
+  "status": 500,
+  "error_indicators": [
+    "server_error_on_malformed_input"
+  ],
+  "body_snippet": ""
+}

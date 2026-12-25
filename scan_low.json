@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:42001/",
+  "status": 200,
+  "missing_headers": [
+    "Content-Security-Policy",
+    "X-Frame-Options",
+    "X-Content-Type-Options"
+  ],
+  "set_cookie": ""
+}
