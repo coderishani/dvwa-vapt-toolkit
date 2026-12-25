@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-25T15:17:12.819381+00:00",
+  "target": "http://127.0.0.1:42001",
+  "security_level": "low",
+  "findings": [
+    {
+      "module": "headers",
+      "path": "login.php",
+      "status_code": 200,
+      "present_headers": {},
+      "missing_headers": [
+        "Content-Security-Policy",
+        "X-Frame-Options",
+        "X-Content-Type-Options",
+        "Referrer-Policy",
+        "Permissions-Policy",
+        "Strict-Transport-Security"
+      ]
+    }
+  ]
+}
