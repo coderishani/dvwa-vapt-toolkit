@@ -6,6 +6,8 @@ from pathlib import Path
 
 from toolkit.modules.headers import audit_headers
 from toolkit.modules.sqli import run_sqli_check
+from toolkit.modules.xss import run_xss_check
+from toolkit.report import write_markdown_report
 from toolkit.session import DVWASession
 
 def parse_args():
@@ -25,13 +27,13 @@ def parse_args():
     )
     parser.add_argument(
         "--modules",
-        default="headers,sqli",
+        default="headers,sqli,xss",
         help="Comma-separated modules to run: headers, sqli, xss, csrf",
     )
     parser.add_argument(
         "--output-dir",
         default="evidence",
-        help="Directory for sanitized JSON scan artifacts (default: evidence)",
+        help="Directory for sanitized scan artifacts (default: evidence)",
     )
     return parser.parse_args()
 
@@ -74,15 +76,24 @@ def main():
             report["findings"].append(finding)
             signals = sum(1 for r in finding["results"] if r["state"] == "SIGNAL")
             print(f"[+] sqli: {len(finding['results'])} probes | {signals} SIGNAL")
+        elif mod == "xss":
+            finding = run_xss_check(client)
+            report["findings"].append(finding)
+            signals = sum(1 for r in finding["results"] if r["state"] == "SIGNAL")
+            print(f"[+] xss: {len(finding['results'])} canaries | {signals} SIGNAL")
         else:
             print(f"[!] Module '{mod}' not yet implemented.")
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    out_file = out_dir / f"scan_{args.security}_{stamp}.json"
-    out_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"[+] Saved sanitized artifact: {out_file}")
+    json_file = out_dir / f"scan_{args.security}_{stamp}.json"
+    md_file = out_dir / f"scan_{args.security}_{stamp}.md"
+
+    json_file.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    write_markdown_report(report, md_file)
+    print(f"[+] Saved sanitized JSON: {json_file}")
+    print(f"[+] Saved Markdown summary: {md_file}")
 
 if __name__ == "__main__":
     main()
