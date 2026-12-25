@@ -4,6 +4,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from toolkit.modules.csrf import run_csrf_check
 from toolkit.modules.headers import audit_headers
 from toolkit.modules.sqli import run_sqli_check
 from toolkit.modules.xss import run_xss_check
@@ -27,7 +28,7 @@ def parse_args():
     )
     parser.add_argument(
         "--modules",
-        default="headers,sqli,xss",
+        default="headers,sqli,xss,csrf",
         help="Comma-separated modules to run: headers, sqli, xss, csrf",
     )
     parser.add_argument(
@@ -81,6 +82,10 @@ def main():
             report["findings"].append(finding)
             signals = sum(1 for r in finding["results"] if r["state"] == "SIGNAL")
             print(f"[+] xss: {len(finding['results'])} canaries | {signals} SIGNAL")
+        elif mod == "csrf":
+            finding = run_csrf_check(client)
+            report["findings"].append(finding)
+            print(f"[+] csrf: {finding['state']} | HTTP {finding['status_code']}")
         else:
             print(f"[!] Module '{mod}' not yet implemented.")
 
