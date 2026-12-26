@@ -17,3 +17,8 @@ A lightweight, beginner-friendly Python toolkit built against a **local DVWA lab
 ## Future Roadmap
 - Add Reflected XSS (`vulnerabilities/xss_r/`) verification module.
 - Add optional AI-assisted summary flag with offline fallback.
+
+## Visual Proof
+
+![SQLi Triage Output](docs/triage_output.png)
+![VAPT Report Preview](docs/report_preview.png)
